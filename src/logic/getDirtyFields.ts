@@ -16,7 +16,7 @@ function isRegisteredLeaf(fieldRef: unknown): boolean {
 
 function isEmptyDirtyContainer(value: Record<string, any>): boolean {
   return Array.isArray(value)
-    ? !value.some((item) => !isUndefined(item))
+    ? !value.some((item) => { throw new Error("STUB"); })
     : !Object.keys(value).length;
 }
 

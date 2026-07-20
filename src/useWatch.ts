@@ -275,78 +275,28 @@ export function useWatch<TFieldValues extends FieldValues>(
   _compute.current = compute;
 
   const [value, updateValue] = React.useState(() => {
-    const defaultValue = control._getWatch(
-      name as InternalFieldName,
-      _defaultValue.current as DeepPartialSkipArrayKey<TFieldValues>,
-    );
-
-    return _compute.current ? _compute.current(defaultValue) : defaultValue;
+      throw new Error("STUB");
   });
 
   const getCurrentOutput = React.useCallback(
     (values?: TFieldValues) => {
-      const formValues = generateWatchOutput(
-        name as InternalFieldName | InternalFieldName[],
-        control._names,
-        values || control._formValues,
-        false,
-        _defaultValue.current,
-      );
-
-      return _compute.current ? _compute.current(formValues) : formValues;
-    },
+          throw new Error("STUB");
+      },
     [control._formValues, control._names, name],
   );
 
   const refreshValue = React.useCallback(
     (values?: TFieldValues) => {
-      if (!disabled) {
-        const formValues = generateWatchOutput(
-          name as InternalFieldName | InternalFieldName[],
-          control._names,
-          values || control._formValues,
-          false,
-          _defaultValue.current,
-        );
-
-        if (_compute.current) {
-          const computedFormValues = _compute.current(formValues);
-
-          if (!deepEqual(computedFormValues, _computeFormValues.current)) {
-            updateValue(computedFormValues);
-            _computeFormValues.current = computedFormValues;
-          }
-        } else {
-          updateValue(formValues);
-        }
-      }
-    },
+          throw new Error("STUB");
+      },
     [control._formValues, control._names, disabled, name],
   );
 
   useIsomorphicLayoutEffect(() => {
-    if (
-      _prevControl.current !== control ||
-      !deepEqual(_prevName.current, name)
-    ) {
-      _prevControl.current = control;
-      _prevName.current = name;
-      refreshValue();
-    }
-
-    return control._subscribe({
-      name,
-      formState: {
-        values: true,
-      },
-      exact,
-      callback: (formState) => {
-        refreshValue(formState.values);
-      },
-    });
+      throw new Error("STUB");
   }, [control, exact, name, refreshValue]);
 
-  React.useEffect(() => control._removeUnmounted());
+  React.useEffect(() => { throw new Error("STUB"); });
 
   // If name or control changed for this render, synchronously reflect the
   // latest value so callers (like useController) see the correct value
@@ -359,14 +309,7 @@ export function useWatch<TFieldValues extends FieldValues>(
   // Cache the computed output to avoid duplicate calls within the same render
   // We include shouldReturnImmediate in deps to ensure proper recomputation
   const computedOutput = React.useMemo(() => {
-    if (disabled) {
-      return null;
-    }
-
-    const nameChanged = !controlChanged && !deepEqual(prevName, name);
-    const shouldReturnImmediate = controlChanged || nameChanged;
-
-    return shouldReturnImmediate ? getCurrentOutput() : null;
+      throw new Error("STUB");
   }, [disabled, controlChanged, name, prevName, getCurrentOutput]);
 
   return computedOutput !== null ? computedOutput : value;

@@ -16,7 +16,7 @@ import type { Equal, Expect } from './__fixtures__';
     });
 
     handleSubmit((data) => {
-      type _t = Expect<Equal<typeof data, { test: string; test1: number }>>;
+        throw new Error("STUB");
     });
   }
 
@@ -28,7 +28,7 @@ import type { Equal, Expect } from './__fixtures__';
     }>();
 
     handleSubmit((data) => {
-      type _t = Expect<Equal<typeof data, { test: string; test1: number }>>;
+        throw new Error("STUB");
     });
   }
 }
@@ -45,15 +45,7 @@ import type { Equal, Expect } from './__fixtures__';
   });
 
   handleSubmit((data) => {
-    type _t = Expect<
-      Equal<
-        typeof data,
-        {
-          test: string;
-          test1: number;
-        }
-      >
-    >;
+      throw new Error("STUB");
   });
 }
 
@@ -71,7 +63,7 @@ const schema = z.object({
   type _t1 = Expect<Equal<typeof watchedId, number>>;
 
   form.handleSubmit((data) => {
-    type _t = Expect<Equal<typeof data, { id: number }>>;
+      throw new Error("STUB");
   });
 }
 
@@ -79,12 +71,12 @@ const schema = z.object({
   /* eslint-disable react-hooks/rules-of-hooks */
   const form = useForm({
     resolver: mockZodResolver(
-      z.object({ id: z.number().transform((val) => String(val)) }),
+      z.object({ id: z.number().transform((val) => { throw new Error("STUB"); }) }),
     ),
   });
 
   form.handleSubmit((data) => {
-    type _t = Expect<Equal<typeof data, { id: string }>>;
+      throw new Error("STUB");
   });
 }
 
@@ -97,11 +89,7 @@ const schema = z.object({
   >();
 
   handleSubmit((data) => {
-    // @ts-expect-error `data` should be union and thus should not be assignable to `{ test: string }`
-    type _t1 = Expect<Equal<typeof data, { test: string }>>;
-    // @ts-expect-error `data` should be union and thus should not be assignable to `{ test1: number }`
-    type _t2 = Expect<Equal<typeof data, { test1: number }>>;
-    type _t3 = Expect<Equal<typeof data, { test: string } | { test1: number }>>;
+      throw new Error("STUB");
   });
 }
 
@@ -166,8 +154,7 @@ const schema = z.object({
         submitCount: true,
       },
       callback: (state) => {
-        type _t1 = Expect<Equal<typeof state.isSubmitted, boolean | undefined>>;
-        type _t2 = Expect<Equal<typeof state.submitCount, number | undefined>>;
+          throw new Error("STUB");
       },
     });
   }
@@ -196,5 +183,5 @@ export function mockZodResolver<
   Context,
   Output,
 >(): Resolver<Input, Context, Output | Input> {
-  return {} as any;
+    throw new Error("STUB");
 }

@@ -121,41 +121,12 @@ export function useFieldArray<
 
   React.useMemo(
     () =>
-      !disabled &&
-      rules &&
-      fields.length >= 0 &&
-      (control as Control<TFieldValues, any, TTransformedValues>).register(
-        name as FieldPath<TFieldValues>,
-        rules as RegisterOptions<TFieldValues>,
-      ),
+      { throw new Error("STUB"); },
     [control, name, fields.length, rules, disabled],
   );
 
   useIsomorphicLayoutEffect(() => {
-    if (disabled) {
-      return;
-    }
-
-    return control._subjects.array.subscribe({
-      next: ({
-        values,
-        name: fieldArrayName,
-      }: {
-        values?: FieldValues;
-        name?: InternalFieldName;
-      }) => {
-        if (fieldArrayName === name || !fieldArrayName) {
-          const fieldValues = get(values, name);
-          if (Array.isArray(fieldValues)) {
-            setFields(fieldValues);
-            ids.current = fieldValues.map(generateId);
-          } else if (!fieldArrayName) {
-            setFields([]);
-            ids.current = [];
-          }
-        }
-      },
-    }).unsubscribe;
+      throw new Error("STUB");
   }, [control, name, disabled]);
 
   const updateValues = React.useCallback(
@@ -166,9 +137,8 @@ export function useFieldArray<
     >(
       updatedFieldArrayValues: T,
     ) => {
-      _actioned.current = true;
-      control._setFieldArray(name, updatedFieldArrayValues);
-    },
+          throw new Error("STUB");
+      },
     [control, name],
   );
 
@@ -330,7 +300,7 @@ export function useFieldArray<
       updateValue as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>,
     );
     ids.current = [...updatedFieldArrayValues].map((item, i) =>
-      !item || i === index ? generateId() : ids.current[i],
+      { throw new Error("STUB"); },
     );
     updateValues(updatedFieldArrayValues);
     setFields([...updatedFieldArrayValues]);
@@ -363,7 +333,7 @@ export function useFieldArray<
     control._setFieldArray(
       name,
       [...updatedFieldArrayValues],
-      <T>(data: T): T => data,
+      <T>(data: T): T => { throw new Error("STUB"); },
       {},
       true,
       false,
@@ -371,152 +341,11 @@ export function useFieldArray<
   };
 
   React.useEffect(() => {
-    if (disabled) {
-      return;
-    }
-
-    control._state.action = false;
-
-    isWatched(name, control._names) &&
-      control._subjects.state.next({
-        ...control._formState,
-      } as FormState<TFieldValues>);
-
-    const validationModes = getValidationModes(control._options.mode);
-
-    if (
-      _actioned.current &&
-      (!validationModes.isOnSubmit || control._formState.isSubmitted) &&
-      !getValidationModes(control._options.reValidateMode).isOnSubmit &&
-      !validationModes.isOnBlur
-    ) {
-      if (control._options.resolver) {
-        control._runSchema([name]).then((result) => {
-          control._updateIsValidating([name]);
-          const error = get(result.errors, name);
-          const existingError = get(control._formState.errors, name);
-          const existingErrorType =
-            existingError && (existingError.type || existingError.root?.type);
-          const existingErrorMessage =
-            existingError &&
-            (existingError.message || existingError.root?.message);
-
-          if (
-            existingError
-              ? (!error && existingErrorType) ||
-                (error &&
-                  (existingErrorType !== error.type ||
-                    existingErrorMessage !== error.message))
-              : error && error.type
-          ) {
-            if (error) {
-              isObject(error) &&
-              !Object.keys(error).some((key) => !Number.isNaN(+key))
-                ? updateFieldArrayRootError(
-                    control._formState.errors as FieldErrors<TFieldValues>,
-                    { [name]: error } as Partial<Record<string, FieldError>>,
-                    name,
-                  )
-                : set(control._formState.errors, name, error);
-            } else {
-              unset(control._formState.errors, name);
-            }
-            control._subjects.state.next({
-              errors: control._formState.errors as FieldErrors<TFieldValues>,
-            });
-          }
-        });
-      } else {
-        const field: Field = get(control._fields, name);
-        if (
-          field &&
-          field._f &&
-          !(
-            getValidationModes(control._options.reValidateMode).isOnSubmit &&
-            getValidationModes(control._options.mode).isOnSubmit
-          )
-        ) {
-          validateField(
-            field,
-            control._names.disabled,
-            control._formValues,
-            control._options.criteriaMode === VALIDATION_MODE.all,
-            control._options.shouldUseNativeValidation,
-            true,
-          ).then(
-            (error) =>
-              !isEmptyObject(error) &&
-              control._subjects.state.next({
-                errors: updateFieldArrayRootError(
-                  control._formState.errors as FieldErrors<TFieldValues>,
-                  error,
-                  name,
-                ) as FieldErrors<TFieldValues>,
-              }),
-          );
-        }
-      }
-    }
-
-    // External updates that change `fields` (e.g. reset() or setValue() on
-    // the array) already notify subscribers with the up-to-date values
-    // themselves, so only re-broadcast here for genuine array method calls.
-    _actioned.current &&
-      control._subjects.state.next({
-        name,
-        values: cloneObject(control._formValues) as TFieldValues,
-      });
-
-    control._names.focus &&
-      iterateFieldsByAction(control._fields, (ref, key: string) => {
-        if (
-          control._names.focus &&
-          key.startsWith(control._names.focus) &&
-          ref.focus
-        ) {
-          ref.focus();
-          return 1;
-        }
-        return;
-      });
-
-    control._names.focus = '';
-
-    control._setValid();
-    _actioned.current = false;
+      throw new Error("STUB");
   }, [fields, name, control, disabled]);
 
   React.useEffect(() => {
-    if (!disabled) {
-      !get(control._formValues, name) && control._setFieldArray(name);
-    }
-
-    return () => {
-      if (disabled) {
-        return;
-      }
-
-      const shouldKeepFieldArrayValues = !(
-        control._options.shouldUnregister || shouldUnregister
-      );
-      const updateMounted = (name: InternalFieldName, value: boolean) => {
-        const field: Field = get(control._fields, name);
-        if (field && field._f) {
-          field._f.mount = value;
-        }
-      };
-
-      if (_actioned.current && shouldKeepFieldArrayValues) {
-        control._subjects.state.next({
-          name,
-          values: cloneObject(control._formValues) as TFieldValues,
-        });
-      }
-
-      shouldKeepFieldArrayValues
-        ? updateMounted(name, false)
-        : control.unregister(name as FieldPath<TFieldValues>);
-    };
+      throw new Error("STUB");
   }, [name, control, keyName, shouldUnregister, disabled]);
 
   return {
@@ -540,11 +369,7 @@ export function useFieldArray<
     ]),
     fields: React.useMemo(
       () =>
-        fields.map((field, index) => ({
-          ...field,
-          ...(isBoolean(disabled) ? { disabled } : {}),
-          [keyName]: ids.current[index] || generateId(),
-        })) as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>[],
+        { throw new Error("STUB"); },
       [fields, keyName, disabled],
     ),
   };

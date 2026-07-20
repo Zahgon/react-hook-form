@@ -11,7 +11,7 @@ import type { Equal, Expect } from './__fixtures__';
   const { handleSubmit } = useFormContext<Input>();
 
   handleSubmit((data) => {
-    type _t = Expect<Equal<typeof data, Input>>;
+      throw new Error("STUB");
   });
 }
 
@@ -28,6 +28,6 @@ import type { Equal, Expect } from './__fixtures__';
   const { handleSubmit } = useFormContext<Input, any, Output>();
 
   handleSubmit((data) => {
-    type _t = Expect<Equal<typeof data, Output>>;
+      throw new Error("STUB");
   });
 }

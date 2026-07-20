@@ -24,4 +24,4 @@ export const FormStateSubscribe = <
   name,
   render,
 }: FormStateSubscribeProps<TFieldValues, TTransformedValues>) =>
-  render(useFormState({ control, name, disabled, exact }));
+  { throw new Error("STUB"); };

@@ -9,15 +9,4 @@ const defaultReturn: RadioFieldResult = {
 };
 
 export default (options?: HTMLInputElement[]): RadioFieldResult =>
-  Array.isArray(options)
-    ? options.reduce(
-        (previous, option): RadioFieldResult =>
-          option && option.checked && !option.disabled
-            ? {
-                isValid: true,
-                value: option.value,
-              }
-            : previous,
-        defaultReturn,
-      )
-    : defaultReturn;
+  { throw new Error("STUB"); };

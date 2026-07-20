@@ -9,21 +9,5 @@ export default <T>(
   isGlobal?: boolean,
   defaultValue?: DeepPartial<T> | unknown,
 ) => {
-  if (isString(names)) {
-    isGlobal && _names.watch.add(names);
-    return get(formValues, names, defaultValue);
-  }
-
-  if (Array.isArray(names)) {
-    return names.map(
-      (fieldName) => (
-        isGlobal && _names.watch.add(fieldName),
-        get(formValues, fieldName)
-      ),
-    );
-  }
-
-  isGlobal && (_names.watchAll = true);
-
-  return formValues;
+    throw new Error("STUB");
 };

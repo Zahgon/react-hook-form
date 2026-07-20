@@ -107,56 +107,5 @@ export const FormProvider = <
   setFocus,
   subscribe,
 }: FormProviderProps<TFieldValues, TContext, TTransformedValues>) => {
-  const memoizedValue = React.useMemo<
-    UseFormReturn<TFieldValues, TContext, TTransformedValues>
-  >(
-    () => ({
-      watch,
-      getValues,
-      getFieldState,
-      setError,
-      clearErrors,
-      setValue,
-      setValues,
-      trigger,
-      formState,
-      resetField,
-      reset,
-      resetDefaultValues,
-      handleSubmit,
-      unregister,
-      control,
-      register,
-      setFocus,
-      subscribe,
-    }),
-    [
-      clearErrors,
-      control,
-      formState,
-      getFieldState,
-      getValues,
-      handleSubmit,
-      register,
-      reset,
-      resetDefaultValues,
-      resetField,
-      setError,
-      setFocus,
-      setValue,
-      setValues,
-      subscribe,
-      trigger,
-      unregister,
-      watch,
-    ],
-  );
-
-  return (
-    <HookFormContext.Provider value={memoizedValue as unknown as UseFormReturn}>
-      <HookFormControlContext.Provider value={memoizedValue.control as Control}>
-        {children}
-      </HookFormControlContext.Provider>
-    </HookFormContext.Provider>
-  );
+    throw new Error("STUB");
 };

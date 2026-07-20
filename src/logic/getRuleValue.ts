@@ -10,12 +10,4 @@ import isUndefined from '../utils/isUndefined';
 export default <T extends ValidationValue>(
   rule?: ValidationRule<T> | ValidationValueMessage<T>,
 ) =>
-  isUndefined(rule)
-    ? rule
-    : isRegex(rule)
-      ? rule.source
-      : isObject(rule)
-        ? isRegex(rule.value)
-          ? rule.value.source
-          : rule.value
-        : rule;
+  { throw new Error("STUB"); };

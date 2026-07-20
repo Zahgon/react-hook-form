@@ -71,11 +71,7 @@ export function useController<
 
   const defaultValueMemo = React.useMemo(
     () =>
-      get(
-        control._formValues,
-        name,
-        get(control._defaultValues, name, defaultValue),
-      ),
+      { throw new Error("STUB"); },
     [control, name, defaultValue],
   );
 
@@ -107,178 +103,45 @@ export function useController<
 
   const fieldState = React.useMemo(
     () =>
-      Object.defineProperties(
-        {},
-        {
-          invalid: {
-            enumerable: true,
-            get: () => !!get(formState.errors, name),
-          },
-          isDirty: {
-            enumerable: true,
-            get: () => !!get(formState.dirtyFields, name),
-          },
-          isTouched: {
-            enumerable: true,
-            get: () => !!get(formState.touchedFields, name),
-          },
-          isValidating: {
-            enumerable: true,
-            get: () => !!get(formState.validatingFields, name),
-          },
-          error: {
-            enumerable: true,
-            get: () => get(formState.errors, name),
-          },
-        },
-      ) as ControllerFieldState,
+      { throw new Error("STUB"); },
     [formState, name],
   );
 
   const onChange = React.useCallback(
     (event: any) => {
-      const value = getEventValue(event);
-
-      if (!get(control._fields, name)) {
-        _registerProps.current = control.register(name, {
-          ..._props.current.rules,
-          value,
-        });
-      }
-
-      return _registerProps.current.onChange({
-        target: {
-          value: getEventValue(event),
-          name: name as InternalFieldName,
-        },
-        type: EVENTS.CHANGE,
-      });
-    },
+          throw new Error("STUB");
+      },
     [name, control],
   );
 
   const onBlur = React.useCallback(
     () =>
-      _registerProps.current.onBlur({
-        target: {
-          value: get(control._formValues, name),
-          name: name as InternalFieldName,
-        },
-        type: EVENTS.BLUR,
-      }),
+      { throw new Error("STUB"); },
     [name, control._formValues],
   );
 
   const ref = React.useCallback(
     (elm: any) => {
-      if (elm) {
-        _proxyRef.current = {
-          focus: () => isFunction(elm.focus) && elm.focus(),
-          select: () => isFunction(elm.select) && elm.select(),
-          setCustomValidity: (message: string) =>
-            isFunction(elm.setCustomValidity) && elm.setCustomValidity(message),
-          reportValidity: () =>
-            isFunction(elm.reportValidity) && elm.reportValidity(),
-        };
-      }
-
-      const field = get(control._fields, name);
-
-      if (field && field._f && elm) {
-        field._f.ref = _proxyRef.current;
-      }
-    },
+          throw new Error("STUB");
+      },
     [control._fields, name],
   );
 
   const field = React.useMemo(
-    () => ({
-      name,
-      value,
-      ...(isBoolean(disabled) || formState.disabled
-        ? { disabled: formState.disabled || disabled }
-        : {}),
-      onChange,
-      onBlur,
-      ref,
-    }),
+    () => { throw new Error("STUB"); },
     [name, disabled, formState.disabled, onChange, onBlur, ref, value],
   );
 
   React.useEffect(() => {
-    const _shouldUnregisterField =
-      control._options.shouldUnregister || shouldUnregister;
-
-    _registerProps.current = control.register(name, {
-      ..._props.current.rules,
-      ...(isBoolean(_props.current.disabled)
-        ? { disabled: _props.current.disabled }
-        : {}),
-    });
-
-    const updateMounted = (name: InternalFieldName, value: boolean) => {
-      const field: Field = get(control._fields, name);
-
-      if (field && field._f) {
-        field._f.mount = value;
-      }
-    };
-
-    updateMounted(name, true);
-
-    if (_shouldUnregisterField) {
-      const value = cloneObject(
-        get(
-          shouldUnregister
-            ? control._defaultValues
-            : control._options.values || control._defaultValues,
-          name,
-          get(
-            control._options.defaultValues,
-            name,
-            _props.current.defaultValue,
-          ),
-        ),
-      );
-      set(control._defaultValues, name, value);
-      if (isUndefined(get(control._formValues, name))) {
-        set(control._formValues, name, value);
-      }
-    }
-
-    !isArrayField && control.register(name);
-
-    if (_proxyRef.current) {
-      const field: Field = get(control._fields, name);
-      if (field && field._f) {
-        field._f.ref = _proxyRef.current;
-      }
-    }
-
-    return () => {
-      (
-        isArrayField
-          ? _shouldUnregisterField && !control._state.action
-          : _shouldUnregisterField
-      )
-        ? control.unregister(name)
-        : updateMounted(name, false);
-    };
+      throw new Error("STUB");
   }, [name, control, isArrayField, shouldUnregister]);
 
   React.useEffect(() => {
-    control._setDisabledField({
-      disabled,
-      name,
-    });
+      throw new Error("STUB");
   }, [disabled, name, control]);
 
   return React.useMemo(
-    () => ({
-      field,
-      formState,
-      fieldState,
-    }),
+    () => { throw new Error("STUB"); },
     [field, formState, fieldState],
   );
 }

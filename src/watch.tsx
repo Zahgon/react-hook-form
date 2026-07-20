@@ -52,10 +52,4 @@ export const Watch = <
     TComputeValue
   >,
 ) =>
-  props.render(
-    useWatch({ name: props.names, ...(props as any) }) as WatchRenderValue<
-      TFieldName,
-      TFieldValues,
-      TComputeValue
-    >,
-  );
+  { throw new Error("STUB"); };

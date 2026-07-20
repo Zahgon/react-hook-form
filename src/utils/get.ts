@@ -11,22 +11,5 @@ export default <T>(
   path?: string | null,
   defaultValue?: unknown,
 ): any => {
-  if (!path || !isObject(object)) {
-    return defaultValue;
-  }
-
-  const paths = isKey(path) ? [path] : stringToPath(path);
-  if (paths.some((key) => PROTOTYPE_KEYWORDS.includes(key))) {
-    return defaultValue;
-  }
-
-  const result = paths.reduce<any>((result, key) => {
-    return isNullOrUndefined(result) ? undefined : result[key];
-  }, object);
-
-  return isUndefined(result) || result === object
-    ? isUndefined(object[path as keyof T])
-      ? defaultValue
-      : object[path as keyof T]
-    : result;
+    throw new Error("STUB");
 };

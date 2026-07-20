@@ -53,11 +53,7 @@ export function useFormState<
   >();
   const { control = formControl, disabled, name, exact } = props || {};
   const [formState, updateFormState] = React.useState<FormState<TFieldValues>>(
-    () => ({
-      ...control._formState,
-      defaultValues:
-        control._defaultValues as FormState<TFieldValues>['defaultValues'],
-    }),
+    () => { throw new Error("STUB"); },
   );
   const _localProxyFormState = React.useRef({
     isDirty: false,
@@ -72,35 +68,17 @@ export function useFormState<
 
   useIsomorphicLayoutEffect(
     () =>
-      control._subscribe({
-        name,
-        formState: _localProxyFormState.current,
-        exact,
-        callback: (formState) => {
-          !disabled &&
-            updateFormState({
-              ...control._formState,
-              ...formState,
-              defaultValues:
-                control._defaultValues as FormState<TFieldValues>['defaultValues'],
-            });
-        },
-      }),
+      { throw new Error("STUB"); },
     [name, disabled, exact],
   );
 
   React.useEffect(() => {
-    _localProxyFormState.current.isValid && control._setValid(true);
+      throw new Error("STUB");
   }, [control]);
 
   return React.useMemo(
     () =>
-      getProxyFormState(
-        formState,
-        control,
-        _localProxyFormState.current,
-        false,
-      ),
+      { throw new Error("STUB"); },
     [formState, control],
   );
 }

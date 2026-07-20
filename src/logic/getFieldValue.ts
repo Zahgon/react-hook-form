@@ -21,7 +21,7 @@ export default function getFieldValue(_f: Field['_f']) {
   }
 
   if (isMultipleSelect(ref)) {
-    return [...ref.selectedOptions].map(({ value }) => value);
+    return [...ref.selectedOptions].map(({ value }) => { throw new Error("STUB"); });
   }
 
   if (isCheckBox(ref)) {

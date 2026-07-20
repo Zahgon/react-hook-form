@@ -23,10 +23,7 @@ type FormData = {
       control,
       names: ['foo', 'fie', 'quux', 'baz', 'baz.qux'],
       render: (values) => {
-        type _t = Expect<
-          Equal<typeof values, [string, null, number, { qux: string }, string]>
-        >;
-        return null;
+          throw new Error("STUB");
       },
     });
   }
@@ -39,8 +36,7 @@ type FormData = {
       control,
       names: 'baz.qux',
       render: (value) => {
-        type _t = Expect<Equal<typeof value, string>>;
-        return null;
+          throw new Error("STUB");
       },
     });
   }
@@ -52,8 +48,7 @@ type FormData = {
     void Watch({
       control,
       render: (value) => {
-        type _t = Expect<Equal<typeof value, FormData>>;
-        return null;
+          throw new Error("STUB");
       },
     });
   }
@@ -65,10 +60,9 @@ type FormData = {
     void Watch({
       control,
       names: 'baz.qux',
-      compute: (val) => val.length > 2,
+      compute: (val) => { throw new Error("STUB"); },
       render: (value) => {
-        type _t = Expect<Equal<typeof value, boolean>>;
-        return null;
+          throw new Error("STUB");
       },
     });
   }
@@ -81,10 +75,9 @@ type FormData = {
       control,
       names: 'baz.qux',
       compute: (val) => {
-        type _t = Expect<Equal<typeof val, string>>;
-        return val;
+          throw new Error("STUB");
       },
-      render: () => null,
+      render: () => { throw new Error("STUB"); },
     });
   }
 
@@ -96,10 +89,9 @@ type FormData = {
       control,
       names: ['baz.qux', 'fie', 'quux'],
       compute: (val) => {
-        type _t = Expect<Equal<typeof val, [string, null, number]>>;
-        return val;
+          throw new Error("STUB");
       },
-      render: () => null,
+      render: () => { throw new Error("STUB"); },
     });
   }
 
@@ -110,10 +102,9 @@ type FormData = {
     void Watch({
       control,
       compute: (val) => {
-        type _t = Expect<Equal<typeof val, FormData>>;
-        return val;
+          throw new Error("STUB");
       },
-      render: () => null,
+      render: () => { throw new Error("STUB"); },
     });
   }
 }

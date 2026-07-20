@@ -11,22 +11,5 @@ export default <
   localProxyFormState?: ReadFormState,
   isRoot = true,
 ) => {
-  const result = {} as typeof formState;
-
-  for (const key in formState) {
-    Object.defineProperty(result, key, {
-      get: () => {
-        const _key = key as keyof FormState<TFieldValues> & keyof ReadFormState;
-
-        if (control._proxyFormState[_key] !== VALIDATION_MODE.all) {
-          control._proxyFormState[_key] = !isRoot || VALIDATION_MODE.all;
-        }
-
-        localProxyFormState && (localProxyFormState[_key] = true);
-        return formState[_key];
-      },
-    });
-  }
-
-  return result;
+    throw new Error("STUB");
 };

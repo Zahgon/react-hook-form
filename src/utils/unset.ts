@@ -44,7 +44,7 @@ export default function unset(object: any, path: string | (string | number)[]) {
     : isKey(path)
       ? [path]
       : stringToPath(path);
-  if (paths.some((segment) => PROTOTYPE_KEYWORDS.includes(String(segment)))) {
+  if (paths.some((segment) => { throw new Error("STUB"); })) {
     return object;
   }
   const childObject = paths.length === 1 ? object : baseGet(object, paths);

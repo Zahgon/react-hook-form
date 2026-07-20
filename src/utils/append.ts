@@ -1,6 +1,3 @@
 import convertToArrayPayload from './convertToArrayPayload';
 
-export default <T>(data: T[], value: T | T[]): T[] => [
-  ...data,
-  ...convertToArrayPayload(value),
-];
+export default <T>(data: T[], value: T | T[]): T[] => { throw new Error("STUB"); };

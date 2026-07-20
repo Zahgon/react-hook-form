@@ -56,15 +56,7 @@ export function useForm<
   const _values = React.useRef<typeof props.values>(undefined);
   const _formControlProp = React.useRef(props.formControl);
   const [formState, updateFormState] = React.useState<FormState<TFieldValues>>(
-    () => ({
-      ...cloneObject(DEFAULT_FORM_STATE),
-      isLoading: isFunction(props.defaultValues),
-      errors: props.errors || {},
-      disabled: props.disabled || false,
-      defaultValues: isFunction(props.defaultValues)
-        ? undefined
-        : props.defaultValues,
-    }),
+    () => { throw new Error("STUB"); },
   );
 
   if (
@@ -95,98 +87,40 @@ export function useForm<
   control._options = props;
 
   useIsomorphicLayoutEffect(() => {
-    const sub = control._subscribe({
-      formState: control._proxyFormState,
-      callback: () =>
-        updateFormState({
-          ...control._formState,
-          defaultValues:
-            control._defaultValues as FormState<TFieldValues>['defaultValues'],
-        }),
-      reRenderRoot: true,
-    });
-
-    updateFormState((data) => ({
-      ...data,
-      isReady: true,
-    }));
-
-    control._formState.isReady = true;
-
-    return sub;
+      throw new Error("STUB");
   }, [control]);
 
   React.useEffect(
-    () => control._disableForm(props.disabled),
+    () => { throw new Error("STUB"); },
     [control, props.disabled],
   );
 
   React.useEffect(() => {
-    if (props.mode) {
-      control._options.mode = props.mode;
-    }
-    if (props.reValidateMode) {
-      control._options.reValidateMode = props.reValidateMode;
-    }
+      throw new Error("STUB");
   }, [control, props.mode, props.reValidateMode]);
 
   React.useEffect(() => {
-    if (props.errors) {
-      control._setErrors(props.errors);
-      control._focusError();
-    }
+      throw new Error("STUB");
   }, [control, props.errors]);
 
   React.useEffect(() => {
-    props.shouldUnregister &&
-      control._subjects.state.next({
-        values: control._getWatch(),
-      });
+      throw new Error("STUB");
   }, [control, props.shouldUnregister]);
 
   React.useEffect(() => {
-    if (control._proxyFormState.isDirty) {
-      const isDirty = control._getDirty();
-      if (isDirty !== formState.isDirty) {
-        control._subjects.state.next({
-          isDirty,
-        });
-      }
-    }
+      throw new Error("STUB");
   }, [control, formState.isDirty]);
 
   React.useEffect(() => {
-    if (props.values && !deepEqual(props.values, _values.current)) {
-      control._reset(props.values, {
-        keepFieldsRef: true,
-        ...control._options.resetOptions,
-      });
-      if (!control._options.resetOptions?.keepIsValid) {
-        control._setValid();
-      }
-      _values.current = props.values;
-      updateFormState((state) => ({ ...state }));
-    } else {
-      control._resetDefaultValues();
-    }
+      throw new Error("STUB");
   }, [control, props.values]);
 
   React.useEffect(() => {
-    if (!control._state.mount) {
-      control._setValid();
-      control._state.mount = true;
-    }
-
-    if (control._state.watch) {
-      control._state.watch = false;
-      control._subjects.state.next({ ...control._formState });
-    }
-
-    control._removeUnmounted();
+      throw new Error("STUB");
   });
 
   _formControl.current.formState = React.useMemo(
-    () => getProxyFormState(formState, control),
+    () => { throw new Error("STUB"); },
     [control, formState],
   );
 

@@ -13,9 +13,5 @@ export default <T extends FieldValues = FieldValues>(
   error: Partial<Record<string, FieldError>>,
   name: InternalFieldName,
 ): FieldErrors<T> => {
-  const existingErrors = get(errors, name);
-  const fieldArrayErrors = Array.isArray(existingErrors) ? existingErrors : [];
-  set(fieldArrayErrors, ROOT_ERROR_TYPE, error[name]);
-  set(errors, name, fieldArrayErrors);
-  return errors;
+    throw new Error("STUB");
 };

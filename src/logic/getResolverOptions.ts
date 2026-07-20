@@ -15,18 +15,5 @@ export default <TFieldValues extends FieldValues>(
   criteriaMode?: CriteriaMode,
   shouldUseNativeValidation?: boolean | undefined,
 ) => {
-  const fields: Record<InternalFieldName, Field['_f']> = {};
-
-  for (const name of fieldsNames) {
-    const field: Field = get(_fields, name);
-
-    field && set(fields, name, field._f);
-  }
-
-  return {
-    criteriaMode,
-    names: [...fieldsNames] as FieldName<TFieldValues>[],
-    fields,
-    shouldUseNativeValidation,
-  };
+    throw new Error("STUB");
 };

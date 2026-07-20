@@ -798,11 +798,7 @@ import { _ } from '../__fixtures__';
   /** it should not create a union which is too complex to represent */ {
     const makeSetter =
       <T>() =>
-      <PS extends PathString>(
-        _: PS,
-        value: EvaluatePath<T, SplitPathString<PS>>,
-      ) =>
-        value;
+      { throw new Error("STUB"); };
 
     const setter = makeSetter<{ foo: string }>();
 
